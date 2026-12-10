@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAAMZO — Local Karigar</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --whatsapp: #22c55e;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); padding: 14px 16px;
+    }
+    .brand { display: flex; justify-content: space-between; align-items: center; }
+    .brand h1 { font-size: 1.35rem; letter-spacing: 0.5px; color: var(--accent); }
+    .brand span { font-size: 0.78rem; color: var(--muted); }
+    .controls { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+    input, select, button {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.95rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    .container { max-width: 640px; margin: 16px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 14px; }
+    .btn-primary {
+      background: var(--accent); color: #0f172a; font-weight: 700; border: none; cursor: pointer;
+    }
+    .btn-primary:active { background: var(--accent-dark); }
+    .btn-outline {
+      background: transparent; border: 1px solid var(--accent); color: var(--accent); font-weight: 600; cursor: pointer;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .worker-name { font-size: 1.08rem; font-weight: 700; }
+    .badge {
+      background: var(--card-2); color: var(--accent); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+    }
+    .meta { font-size: 0.88rem; color: var(--muted); }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+    .call-btn, .wa-btn {
+      text-align: center; text-decoration: none; padding: 10px; border-radius: 10px;
+      font-weight: 700; font-size: 0.9rem; display: block;
+    }
+    .call-btn { background: var(--accent); color: #0f172a; }
+    .wa-btn { background: var(--whatsapp); color: #052e16; }
+    .form-box { display: none; gap: 10px; flex-direction: column; }
+    .form-box.open { display: flex; }
+    .status { text-align: center; color: var(--muted); padding: 20px 8px; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>KAAMZO</h1>
+      <span>Local Karigar Directory</span>
+    </div>
+    <div class="controls">
+      <input id="searchInput" type="search" placeholder="Naam ya area khojein..." />
+      <select id="categoryFilter">
+        <option value="">Sabhi Kaam (Categories)</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <button id="toggleFormBtn" class="btn-outline">+ Naya Worker Jodein</button>
+
+    <form id="addWorkerForm" class="card form-box">
+      <h3 style="font-size:1rem;">Naya Worker Register Karein</h3>
+      <input id="wName" type="text" placeholder="Poora Naam *" required />
+      <input id="wCategory" type="text" placeholder="Kaam / Category (e.g. Electrician, Plumber) *" required />
+      <input id="wArea" type="text" placeholder="Area / Mohalla *" required />
+      <input id="wPhone" type="tel" placeholder="Phone Number *" required />
+      <input id="wWhatsapp" type="tel" placeholder="WhatsApp Number (optional)" />
+      <input id="wExperience" type="text" placeholder="Anubhav / Experience (e.g. 5 saal)" />
+      <button type="submit" class="btn-primary">Save Worker</button>
+    </form>
+
+    <div id="workerList" class="status">Workers load ho rahe hain...</div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore, collection, onSnapshot, addDoc
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA3AGC4v3tM1yD_KMMj0macz3IlL3Hio4A",
+      authDomain: "kaamzo-c8032.firebaseapp.com",
+      projectId: "kaamzo-c8032",
+      storageBucket: "kaamzo-c8032.firebasestorage.app",
+      messagingSenderId: "394360072823",
+      appId: "1:394360072823:web:4fcf8677ded200f94a7472",
+      measurementId: "G-EVJ95HCNQ8"
+    };[span_2](start_span)[span_2](end_span)
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const workersRef = collection(db, "Workers");
+
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const workerList = document.getElementById("workerList");
+    const toggleFormBtn = document.getElementById("toggleFormBtn");
+    const addWorkerForm = document.getElementById("addWorkerForm");
+
+    let allWorkers = [];
+
+    toggleFormBtn.addEventListener("click", () => {
+      addWorkerForm.classList.toggle("open");
+    });
+
+    function cleanDigits(num = "") {
+      return String(num).replace(/\D/g, "");
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getPhone(w) {
+      return w.phone || w["Phone number"] || w.phoneNumber || "";
+    }
+
+    function getWhatsapp(w) {
+      return w.whatsapp || w.WhatsApp || getPhone(w);
+    }
+
+    function updateCategoryDropdown(items) {
+      const selected = categoryFilter.value;
+      const cats = [...new Set(items.map(w => (w.category || "").trim()).filter(Boolean))].sort();
+      categoryFilter.innerHTML = '<option value="">Sabhi Kaam (Categories)</option>' +
+        cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      if (cats.includes(selected)) categoryFilter.value = selected;
+    }
+
+    function renderWorkers() {
+      const q = searchInput.value.trim().toLowerCase();
+      const cat = categoryFilter.value.trim().toLowerCase();
+
+      const filtered = allWorkers.filter(w => {
+        const name = (w.name || "").toLowerCase();
+        const area = (w.area || "").toLowerCase();
+        const category = (w.category || "").toLowerCase();
+        const matchSearch = !q || name.includes(q) || area.includes(q) || category.includes(q);
+        const matchCat = !cat || category === cat;
+        return matchSearch && matchCat;
+      });
+
+      if (!filtered.length) {
+        workerList.className = "status";
+        workerList.innerHTML = "Koi worker nahi mila.";
+        return;
+      }
+
+      workerList.className = "";
+      workerList.innerHTML = filtered.map(w => {
+        const rawPhone = getPhone(w);
+        const rawWa = getWhatsapp(w);
+        const phoneDigits = cleanDigits(rawPhone);
+        const waDigits = cleanDigits(rawWa);
+        const waFull = waDigits.length === 10 ? "91" + waDigits : waDigits;
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <div class="worker-name">${escapeHtml(w.name || "Naam nahi likha")}</div>
+                <div class="meta">Area: ${escapeHtml(w.area || "-")} • Anubhav: ${escapeHtml(w.experience || "-")}</div>
+              </div>
+              <span class="badge">${escapeHtml(w.category || "Karigar")}</span>
+            </div>
+            <div class="meta">Phone: ${escapeHtml(rawPhone || "-")}</div>
+            <div class="actions">
+              ${phoneDigits ? `<a class="call-btn" href="tel:${phoneDigits}">Call Karein</a>` : ""}
+              ${waFull ? `<a class="wa-btn" href="https://wa.me/${waFull}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    onSnapshot(workersRef, (snapshot) => {
+      allWorkers = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      updateCategoryDropdown(allWorkers);
+      renderWorkers();
+    }, (err) => {
+      workerList.className = "status";
+      workerList.innerHTML = "Data load karne mein dikkat aayi: " + escapeHtml(err.message);
+    });
+
+    searchInput.addEventListener("input", renderWorkers);
+    categoryFilter.addEventListener("change", renderWorkers);
+
+    addWorkerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("wName").value.trim();
+      const category = document.getElementById("wCategory").value.trim();
+      const area = document.getElementById("wArea").value.trim();
+      const phone = document.getElementById("wPhone").value.trim();
+      const whatsapp = document.getElementById("wWhatsapp").value.trim() || phone;
+      const experience = document.getElementById("wExperience").value.trim();
+
+      if (!name || !category || !area || !phone) return;
+
+      try {
+        await addDoc(workersRef, { name, category, area, phone, whatsapp, experience });
+        addWorkerForm.reset();
+        addWorkerForm.classList.remove("open");
+      } catch (err) {
+        alert("Save nahi ho paya: " + err.message);
+      }
+    });
+  </script>
+</body>
+</html>
