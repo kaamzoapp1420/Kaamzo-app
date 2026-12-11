@@ -6,26 +6,83 @@
   <title>KAAMZO — Local Karigar</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #273549;
+      --bg: #0b1120;
+      --card: #162033;
+      --card-2: #1f2d46;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #f59e0b;
       --accent-dark: #d97706;
       --whatsapp: #22c55e;
-      --border: #334155;
+      --border: #2c3b55;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 52px; }
+    .hidden { display: none !important; }
+
+    /* Premium Open / 10-15s Intro Screen */
+    #introScreen {
+      position: fixed; inset: 0; z-index: 50;
+      background: radial-gradient(circle at top, #1e293b 0%, #090d16 70%);
+      display: flex; flex-direction: column;
+      justify-content: space-between; padding: 18px;
+      overflow-y: auto;
+    }
+    .intro-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .intro-brand-wrap { display: flex; flex-direction: column; }
+    .intro-brand { color: var(--accent); font-weight: 900; font-size: 1.35rem; letter-spacing: 0.6px; }
+    .owner-tag {
+      font-size: 0.76rem; color: #fde68a; font-weight: 600;
+      margin-top: 2px;
+    }
+    .skip-btn {
+      width: auto; padding: 8px 14px; border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9); border: 1px solid var(--border); color: var(--text);
+      font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .intro-box {
+      max-width: 540px; width: 100%; margin: 16px auto;
+      background: rgba(22, 32, 51, 0.96); border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .hero-pill {
+      align-self: flex-start;
+      background: rgba(245, 158, 11, 0.15); color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+    }
+    video {
+      width: 100%; max-height: 290px; border-radius: 12px;
+      background: #050811; object-fit: cover; border: 1px solid var(--border);
+    }
+    .intro-note { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+    .intro-note strong { color: var(--text); }
+    .owner-banner {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 0.82rem;
+    }
+    .owner-banner span { color: var(--muted); }
+    .owner-banner strong { color: var(--accent); }
+    .intro-footer { text-align: center; font-size: 0.8rem; color: var(--muted); padding-top: 6px; }
+
     header {
       position: sticky; top: 0; z-index: 10;
-      background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(8px);
+      background: rgba(11, 17, 32, 0.95); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border); padding: 14px 16px;
     }
-    .brand { display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .brand h1 { font-size: 1.35rem; letter-spacing: 0.5px; color: var(--accent); }
-    .brand span { font-size: 0.78rem; color: var(--muted); }
+    .brand-sub { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+    .brand span { font-size: 0.76rem; color: var(--muted); }
+    .owner-mini { font-size: 0.74rem !important; color: #fde68a !important; font-weight: 600; }
+    .trust-strip {
+      margin-top: 8px; font-size: 0.78rem; color: #fde68a;
+      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 7px 10px; border-radius: 8px;
+    }
     .controls { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
     input, select, button {
       width: 100%; padding: 11px 12px; border-radius: 10px;
@@ -33,6 +90,7 @@
     }
     input:focus, select:focus { outline: none; border-color: var(--accent); }
     .container { max-width: 640px; margin: 16px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 14px; }
+    .top-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .btn-primary {
       background: var(--accent); color: #0f172a; font-weight: 700; border: none; cursor: pointer;
     }
@@ -46,9 +104,14 @@
     }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .worker-name { font-size: 1.08rem; font-weight: 700; }
+    .badges { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
     .badge {
       background: var(--card-2); color: var(--accent); border: 1px solid var(--border);
       padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+    }
+    .badge-boost {
+      background: rgba(34, 197, 94, 0.16); color: #86efac; border-color: rgba(34, 197, 94, 0.45);
+      padding: 3px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap;
     }
     .meta { font-size: 0.88rem; color: var(--muted); }
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
@@ -58,17 +121,68 @@
     }
     .call-btn { background: var(--accent); color: #0f172a; }
     .wa-btn { background: var(--whatsapp); color: #052e16; }
+    .report-link {
+      background: transparent; border: none; color: #fca5a5; font-size: 0.78rem;
+      text-align: right; padding: 2px 0 0; cursor: pointer; text-decoration: underline;
+    }
     .form-box { display: none; gap: 10px; flex-direction: column; }
     .form-box.open { display: flex; }
-    .hidden { display: none; }
+    .plan-item {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .plan-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+    .price { color: var(--accent); }
     .status { text-align: center; color: var(--muted); padding: 20px 8px; font-size: 0.92rem; }
+    .app-footer {
+      max-width: 640px; margin: 18px auto 0; padding: 14px 16px;
+      text-align: center; font-size: 0.8rem; color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    .app-footer strong { color: #fde68a; }
   </style>
 </head>
 <body>
+  <!-- 10-15 Second Intro / Welcome Screen -->
+  <section id="introScreen">
+    <div class="intro-top">
+      <div class="intro-brand-wrap">
+        <div class="intro-brand">KAAMZO</div>
+        <div class="owner-tag">Founded & Owned by Mustfa Ali</div>
+      </div>
+      <button id="skipIntroBtn" class="skip-btn" type="button">Skip / App Kholein →</button>
+    </div>
+
+    <div class="intro-box">
+      <div class="hero-pill">Zero Broker • Direct Karigar & Kaam</div>
+      <!-- Apni 10-15 second .mp4 video ka URL yahan src mein daalein -->
+      <video id="introVideo" controls playsinline muted preload="metadata">
+        <source src="" type="video/mp4" />
+      </video>
+      <div class="intro-note">
+        <strong>KAAMZO Kaise Kaam Karta Hai (10–15s Guide):</strong><br />
+        Yahan koi broker ya bicholia commission nahi hai. Direct karigar ya kaam dhoondein, call/WhatsApp karein, aur jaldi kaam ya ad promotion ke liye priority plan chunein.
+      </div>
+      <div class="owner-banner">
+        <span>Platform Ownership</span>
+        <strong>Mustfa Ali</strong>
+      </div>
+      <button id="enterAppBtn" class="btn-primary" type="button">Aage Badhein</button>
+    </div>
+
+    <div class="intro-footer">KAAMZO • Direct Contact • Owned by Mustfa Ali</div>
+  </section>
+
   <header>
     <div class="brand">
       <h1>KAAMZO</h1>
-      <span>Local Karigar Directory</span>
+      <div class="brand-sub">
+        <span>Zero Broker • Direct Karigar</span>
+        <span class="owner-mini">By Mustfa Ali</span>
+      </div>
+    </div>
+    <div class="trust-strip">
+      Bina kisi broker/agent ke direct baat karein. Kisi fake ya fraud profile par "Report" dabayein.
     </div>
     <div class="controls">
       <input id="searchInput" type="search" placeholder="Naam ya area khojein..." />
@@ -79,7 +193,45 @@
   </header>
 
   <main class="container">
-    <button id="toggleFormBtn" class="btn-outline">+ Naya Worker Jodein</button>
+    <div class="top-btns">
+      <button id="toggleFormBtn" class="btn-outline" type="button">+ Naya Worker Jodein</button>
+      <button id="togglePlansBtn" class="btn-primary" type="button">Priority / Ad Boost</button>
+    </div>
+
+    <!-- Subscription & Ad Promotion Box -->
+    <section id="plansBox" class="card form-box">
+      <h3 style="font-size:1rem;">Fast Hiring Subscription & Ad Promotion</h3>
+      <p class="meta">
+        Jise jaldi kaam ya karigar chahiye ya apni profile upar dikhani hai, woh yahan se plan chun sakta hai.
+      </p>
+
+      <div class="plan-item">
+        <div class="plan-head">
+          <span>Jaldi Kaam Chahiye (Karigar Plan)</span>
+          <span class="price">₹99 / mahina</span>
+        </div>
+        <div class="meta">Priority visibility + jaldi kaam alert ke liye.</div>
+        <button class="btn-outline pay-plan-btn" data-plan="Jaldi Kaam Chahiye (Rs.99)" type="button">Plan Chunein</button>
+      </div>
+
+      <div class="plan-item">
+        <div class="plan-head">
+          <span>Jaldi Karigar Chahiye (Employer Plan)</span>
+          <span class="price">₹199 / mahina</span>
+        </div>
+        <div class="meta">Turant karigar/master dhundhne aur priority listing ke liye.</div>
+        <button class="btn-outline pay-plan-btn" data-plan="Jaldi Karigar Chahiye (Rs.199)" type="button">Plan Chunein</button>
+      </div>
+
+      <div class="plan-item">
+        <div class="plan-head">
+          <span>Ad Promotion / Featured Top</span>
+          <span class="price">₹49 / 7 din</span>
+        </div>
+        <div class="meta">Apni profile ya kaam ko list mein upar "Promoted" badge ke saath dikhayein.</div>
+        <button class="btn-primary pay-plan-btn" data-plan="Ad Promotion (Rs.49)" type="button">Ad Boost Chunein</button>
+      </div>
+    </section>
 
     <form id="addWorkerForm" class="card form-box">
       <h3 style="font-size:1rem;">Naya Worker Register Karein</h3>
@@ -92,17 +244,28 @@
       <input id="wPhone" type="tel" placeholder="Phone Number *" required />
       <input id="wWhatsapp" type="tel" placeholder="WhatsApp Number (optional)" />
       <input id="wExperience" type="text" placeholder="Anubhav / Experience (e.g. 5 saal)" />
+      <label class="meta" style="display:flex; align-items:center; gap:8px;">
+        <input id="wPromoted" type="checkbox" style="width:auto;" />
+        <span>Ad Promotion / Featured Badge ke saath highlight karein</span>
+      </label>
       <button type="submit" class="btn-primary">Save Worker</button>
     </form>
 
     <div id="workerList" class="status">Workers load ho rahe hain...</div>
   </main>
 
+  <footer class="app-footer">
+    KAAMZO — Direct Karigar Platform • Owned & Managed by <strong>Mustfa Ali</strong>
+  </footer>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
       getFirestore, collection, onSnapshot, addDoc
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Apna Razorpay Payment Page / Link yahan daalein (jaise "https://rzp.io/l/your-link")
+    const PAYMENT_CHECKOUT_URL = "";
 
     const firebaseConfig = {
       apiKey: "AIzaSyA3AGC4v3tM1yD_KMMj0macz3IlL3Hio4A",
@@ -130,19 +293,59 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const workersRef = collection(db, "Workers");
+    const reportsRef = collection(db, "Reports");
+
+    const introScreen = document.getElementById("introScreen");
+    const introVideo = document.getElementById("introVideo");
+    const skipIntroBtn = document.getElementById("skipIntroBtn");
+    const enterAppBtn = document.getElementById("enterAppBtn");
 
     const searchInput = document.getElementById("searchInput");
     const categoryFilter = document.getElementById("categoryFilter");
     const workerList = document.getElementById("workerList");
     const toggleFormBtn = document.getElementById("toggleFormBtn");
+    const togglePlansBtn = document.getElementById("togglePlansBtn");
     const addWorkerForm = document.getElementById("addWorkerForm");
+    const plansBox = document.getElementById("plansBox");
     const wCategorySelect = document.getElementById("wCategory");
     const wCustomCategoryInput = document.getElementById("wCustomCategory");
 
     let allWorkers = [];
 
+    function closeIntro() {
+      introVideo.pause();
+      introScreen.classList.add("hidden");
+    }
+
+    skipIntroBtn.addEventListener("click", closeIntro);
+    enterAppBtn.addEventListener("click", closeIntro);
+
+    const videoSource = introVideo.querySelector("source")?.getAttribute("src");
+    if (videoSource) {
+      introVideo.play().catch(() => {});
+      introVideo.addEventListener("ended", closeIntro);
+    }
+
     toggleFormBtn.addEventListener("click", () => {
       addWorkerForm.classList.toggle("open");
+    });
+
+    togglePlansBtn.addEventListener("click", () => {
+      plansBox.classList.toggle("open");
+    });
+
+    document.querySelectorAll(".pay-plan-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const planName = btn.getAttribute("data-plan") || "KAAMZO Plan";
+        if (PAYMENT_CHECKOUT_URL) {
+          window.open(PAYMENT_CHECKOUT_URL, "_blank", "noopener");
+        } else {
+          alert(
+            planName +
+            " select hua hai.\n\nPayment seedha aapke account mein lene ke liye code mein PAYMENT_CHECKOUT_URL ke andar apna Razorpay payment link daalein."
+          );
+        }
+      });
     });
 
     wCategorySelect.addEventListener("change", () => {
@@ -204,14 +407,16 @@
       const q = searchInput.value.trim().toLowerCase();
       const cat = categoryFilter.value.trim().toLowerCase();
 
-      const filtered = allWorkers.filter(w => {
-        const name = (w.name || "").toLowerCase();
-        const area = (w.area || "").toLowerCase();
-        const category = (w.category || "").toLowerCase();
-        const matchSearch = !q || name.includes(q) || area.includes(q) || category.includes(q);
-        const matchCat = !cat || category === cat;
-        return matchSearch && matchCat;
-      });
+      const filtered = allWorkers
+        .filter(w => {
+          const name = (w.name || "").toLowerCase();
+          const area = (w.area || "").toLowerCase();
+          const category = (w.category || "").toLowerCase();
+          const matchSearch = !q || name.includes(q) || area.includes(q) || category.includes(q);
+          const matchCat = !cat || category === cat;
+          return matchSearch && matchCat;
+        })
+        .sort((a, b) => (b.promoted ? 1 : 0) - (a.promoted ? 1 : 0));
 
       if (!filtered.length) {
         workerList.className = "status";
@@ -234,56 +439,36 @@
                 <div class="worker-name">${escapeHtml(w.name || "Naam nahi likha")}</div>
                 <div class="meta">Area: ${escapeHtml(w.area || "-")} • Anubhav: ${escapeHtml(w.experience || "-")}</div>
               </div>
-              <span class="badge">${escapeHtml(w.category || "Karigar")}</span>
+              <div class="badges">
+                <span class="badge">${escapeHtml(w.category || "Karigar")}</span>
+                ${w.promoted ? '<span class="badge-boost">Promoted</span>' : ""}
+              </div>
             </div>
             <div class="meta">Phone: ${escapeHtml(rawPhone || "-")}</div>
             <div class="actions">
               ${phoneDigits ? `<a class="call-btn" href="tel:${phoneDigits}">Call Karein</a>` : ""}
               ${waFull ? `<a class="wa-btn" href="https://wa.me/${waFull}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
             </div>
+            <button class="report-link" data-id="${escapeHtml(w.id || "")}" data-name="${escapeHtml(w.name || "")}" type="button">
+              Fraud / Fake Report Karein
+            </button>
           </article>
         `;
       }).join("");
-    }
 
-    updateCategoryDropdown([]);
-
-    onSnapshot(workersRef, (snapshot) => {
-      allWorkers = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-      updateCategoryDropdown(allWorkers);
-      renderWorkers();
-    }, (err) => {
-      workerList.className = "status";
-      workerList.innerHTML = "Data load karne mein dikkat aayi: " + escapeHtml(err.message);
-    });
-
-    searchInput.addEventListener("input", renderWorkers);
-    categoryFilter.addEventListener("change", renderWorkers);
-
-    addWorkerForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const name = document.getElementById("wName").value.trim();
-      const selectedCat = wCategorySelect.value;
-      const category = selectedCat === "__OTHER__"
-        ? wCustomCategoryInput.value.trim()
-        : selectedCat.trim();
-      const area = document.getElementById("wArea").value.trim();
-      const phone = document.getElementById("wPhone").value.trim();
-      const whatsapp = document.getElementById("wWhatsapp").value.trim() || phone;
-      const experience = document.getElementById("wExperience").value.trim();
-
-      if (!name || !category || !area || !phone) return;
-
-      try {
-        await addDoc(workersRef, { name, category, area, phone, whatsapp, experience });
-        addWorkerForm.reset();
-        wCustomCategoryInput.classList.add("hidden");
-        wCustomCategoryInput.required = false;
-        addWorkerForm.classList.remove("open");
-      } catch (err) {
-        alert("Save nahi ho paya: " + err.message);
-      }
-    });
-  </script>
-</body>
-</html>
+      document.querySelectorAll(".report-link").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const workerId = btn.getAttribute("data-id") || "";
+          const workerName = btn.getAttribute("data-name") || "";
+          const reason = prompt("Is profile mein kya dikkat ya fraud lag raha hai? (Optional)");
+          if (reason === null) return;
+          try {
+            await addDoc(reportsRef, {
+              workerId,
+              workerName,
+              reason: reason.trim() || "Reported by user",
+              createdAt: new Date().toISOString()
+            });
+            alert("Aapki report darj kar li gayi hai.");
+          } catch (err) {
+            alert("Report submit na
