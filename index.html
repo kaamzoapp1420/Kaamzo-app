@@ -60,6 +60,7 @@
     .wa-btn { background: var(--whatsapp); color: #052e16; }
     .form-box { display: none; gap: 10px; flex-direction: column; }
     .form-box.open { display: flex; }
+    .hidden { display: none; }
     .status { text-align: center; color: var(--muted); padding: 20px 8px; font-size: 0.92rem; }
   </style>
 </head>
@@ -83,7 +84,10 @@
     <form id="addWorkerForm" class="card form-box">
       <h3 style="font-size:1rem;">Naya Worker Register Karein</h3>
       <input id="wName" type="text" placeholder="Poora Naam *" required />
-      <input id="wCategory" type="text" placeholder="Kaam / Category (e.g. Electrician, Plumber) *" required />
+      <select id="wCategory" required>
+        <option value="">Kaam / Category Chunein *</option>
+      </select>
+      <input id="wCustomCategory" type="text" class="hidden" placeholder="Apna Kaam Likhein *" />
       <input id="wArea" type="text" placeholder="Area / Mohalla *" required />
       <input id="wPhone" type="tel" placeholder="Phone Number *" required />
       <input id="wWhatsapp" type="tel" placeholder="WhatsApp Number (optional)" />
@@ -108,7 +112,20 @@
       messagingSenderId: "394360072823",
       appId: "1:394360072823:web:4fcf8677ded200f94a7472",
       measurementId: "G-EVJ95HCNQ8"
-    };[span_2](start_span)[span_2](end_span)
+    };
+
+    const DEFAULT_CATEGORIES = [
+      "Tailor",
+      "Tailor Master",
+      "Cutting Master",
+      "Pattern Master",
+      "Fashion Designer",
+      "Electrician",
+      "Plumber",
+      "Carpenter",
+      "Painter",
+      "Mechanic"
+    ];
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
@@ -119,11 +136,20 @@
     const workerList = document.getElementById("workerList");
     const toggleFormBtn = document.getElementById("toggleFormBtn");
     const addWorkerForm = document.getElementById("addWorkerForm");
+    const wCategorySelect = document.getElementById("wCategory");
+    const wCustomCategoryInput = document.getElementById("wCustomCategory");
 
     let allWorkers = [];
 
     toggleFormBtn.addEventListener("click", () => {
       addWorkerForm.classList.toggle("open");
+    });
+
+    wCategorySelect.addEventListener("change", () => {
+      const isOther = wCategorySelect.value === "__OTHER__";
+      wCustomCategoryInput.classList.toggle("hidden", !isOther);
+      wCustomCategoryInput.required = isOther;
+      if (!isOther) wCustomCategoryInput.value = "";
     });
 
     function cleanDigits(num = "") {
@@ -147,11 +173,31 @@
     }
 
     function updateCategoryDropdown(items) {
-      const selected = categoryFilter.value;
-      const cats = [...new Set(items.map(w => (w.category || "").trim()).filter(Boolean))].sort();
-      categoryFilter.innerHTML = '<option value="">Sabhi Kaam (Categories)</option>' +
-        cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
-      if (cats.includes(selected)) categoryFilter.value = selected;
+      const selectedFilter = categoryFilter.value;
+      const selectedForm = wCategorySelect.value;
+
+      const workerCats = items
+        .map(w => (w.category || "").trim())
+        .filter(Boolean);
+
+      const mergedCats = [...new Set([...DEFAULT_CATEGORIES, ...workerCats])];
+
+      categoryFilter.innerHTML =
+        '<option value="">Sabhi Kaam (Categories)</option>' +
+        mergedCats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+
+      if (mergedCats.includes(selectedFilter)) {
+        categoryFilter.value = selectedFilter;
+      }
+
+      wCategorySelect.innerHTML =
+        '<option value="">Kaam / Category Chunein *</option>' +
+        mergedCats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("") +
+        '<option value="__OTHER__">Other (Apna Kaam Likhein)</option>';
+
+      if (mergedCats.includes(selectedForm) || selectedForm === "__OTHER__") {
+        wCategorySelect.value = selectedForm;
+      }
     }
 
     function renderWorkers() {
@@ -200,6 +246,8 @@
       }).join("");
     }
 
+    updateCategoryDropdown([]);
+
     onSnapshot(workersRef, (snapshot) => {
       allWorkers = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       updateCategoryDropdown(allWorkers);
@@ -215,7 +263,10 @@
     addWorkerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("wName").value.trim();
-      const category = document.getElementById("wCategory").value.trim();
+      const selectedCat = wCategorySelect.value;
+      const category = selectedCat === "__OTHER__"
+        ? wCustomCategoryInput.value.trim()
+        : selectedCat.trim();
       const area = document.getElementById("wArea").value.trim();
       const phone = document.getElementById("wPhone").value.trim();
       const whatsapp = document.getElementById("wWhatsapp").value.trim() || phone;
@@ -226,6 +277,8 @@
       try {
         await addDoc(workersRef, { name, category, area, phone, whatsapp, experience });
         addWorkerForm.reset();
+        wCustomCategoryInput.classList.add("hidden");
+        wCustomCategoryInput.required = false;
         addWorkerForm.classList.remove("open");
       } catch (err) {
         alert("Save nahi ho paya: " + err.message);
