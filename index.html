@@ -43,6 +43,10 @@
       gap: 14px;
     }
 
+    body.app-open #introScreen {
+      display: none !important;
+    }
+
     .intro-top {
       display: flex;
       align-items: center;
@@ -172,8 +176,8 @@
       padding-bottom: 78px;
     }
 
-    #mainApp:target {
-      display: block;
+    body.app-open #mainApp {
+      display: block !important;
     }
 
     .topbar {
@@ -475,7 +479,7 @@
         </div>
       </div>
 
-      <a href="#mainApp" class="skip-btn" onclick="goToApp()">Skip / App Kholein →</a>
+      <button type="button" class="skip-btn" onclick="goToApp()">Skip / App Kholein →</button>
     </div>
 
     <div class="intro-card">
@@ -537,7 +541,7 @@
         </div>
       </div>
 
-      <a href="#mainApp" class="primary-btn" onclick="goToApp()">Aage Badhein</a>
+      <button type="button" class="primary-btn" onclick="goToApp()">Aage Badhein</button>
     </div>
 
     <div class="intro-foot">KAAMZO • Simple & Direct Connect</div>
@@ -569,7 +573,7 @@
         <button type="button" class="quick-post-mini" onclick="openPostModal()">+ Post Karein</button>
       </div>
 
-      <input id="searchInput" class="search-box" type="text" placeholder="Tailor, Mechanic, Delivery ya area search karein..." oninput="renderJobs()" />
+      <input id="searchInput" class="search-box" type="text" placeholder="Tailor, Mechanic, Delivery ya area search karein..." oninput="renderJobs()" onkeyup="renderJobs()" />
 
       <div class="cats" id="categoryBar">
         <button type="button" class="cat-chip active" onclick="setCategory('All', this)">Sabhi</button>
@@ -595,7 +599,7 @@
       <div class="job-card">
         <div class="job-title">KAAMZO App Info</div>
         <p class="job-meta" style="margin-bottom:12px;">
-          Version: 1.2 (Simple & Fast)<br />
+          Version: 1.3 (Clean & Live)<br />
           Categories: Tailor, Mechanic, Delivery, Electrician, Helper<br />
           Mode: Zero Broker Direct Connect
         </p>
@@ -656,17 +660,15 @@
     var postedCount = 0;
 
     function goToApp() {
-      var intro = document.getElementById("introScreen");
-      var main = document.getElementById("mainApp");
-      if (intro) intro.style.display = "none";
-      if (main) main.style.display = "block";
+      document.body.classList.add("app-open");
       renderJobs();
       updateSavedSummary();
+      try { window.scrollTo(0, 0); } catch (e) {}
     }
 
     function backToIntro() {
-      document.getElementById("mainApp").style.display = "none";
-      document.getElementById("introScreen").style.display = "flex";
+      document.body.classList.remove("app-open");
+      try { window.scrollTo(0, 0); } catch (e) {}
     }
 
-  
+    function es
