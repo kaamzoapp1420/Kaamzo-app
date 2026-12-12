@@ -5,19 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KAAMZO — Local Kaam & Karigar</title>
   <meta name="theme-color" content="#f59e0b" />
-
   <style>
-    :root {
-      --bg: #f4f6fa;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --brand: #f59e0b;
-      --brand-dark: #d97706;
-      --ok: #16a34a;
-      --line: #e2e8f0;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -26,21 +14,25 @@
     }
 
     body {
-      background: var(--bg);
-      color: var(--ink);
+      background: #f4f6fa;
+      color: #0f172a;
       min-height: 100vh;
     }
 
-    /* INTRO & EASY REGISTER SCREEN */
-    #introScreen {
+    /* INTRO SCREEN */
+    #introView {
       min-height: 100vh;
       background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
-      color: #fff;
+      color: #ffffff;
       padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+    }
+
+    body.show-main #introView {
+      display: none;
     }
 
     .intro-top {
@@ -59,7 +51,7 @@
     .brand-title {
       font-size: 20px;
       font-weight: 800;
-      color: var(--brand);
+      color: #f59e0b;
     }
 
     .brand-sub {
@@ -67,9 +59,11 @@
       color: #cbd5e1;
     }
 
-    .skip-btn {
+    .skip-link {
+      display: inline-block;
+      text-decoration: none;
       background: rgba(255, 255, 255, 0.14);
-      color: #fff;
+      color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 9px 14px;
       border-radius: 999px;
@@ -151,14 +145,13 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 8px;
     }
 
     .dark-inp {
       width: 100%;
       background: #0f172a;
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 13px;
@@ -169,14 +162,14 @@
       color: #94a3b8;
     }
 
-    .otp-bar {
+    #otpBox {
       display: none;
       margin-top: 8px;
       gap: 8px;
       align-items: center;
     }
 
-    .otp-badge {
+    .otp-tag {
       background: rgba(34, 197, 94, 0.18);
       color: #86efac;
       border: 1px solid rgba(34, 197, 94, 0.35);
@@ -193,9 +186,12 @@
       gap: 10px;
     }
 
-    .primary-btn {
+    .primary-link {
+      display: block;
+      text-decoration: none;
+      text-align: center;
       width: 100%;
-      background: var(--brand);
+      background: #f59e0b;
       color: #0f172a;
       border: none;
       border-radius: 14px;
@@ -205,14 +201,10 @@
       cursor: pointer;
     }
 
-    .primary-btn:active {
-      background: var(--brand-dark);
-    }
-
-    .secondary-dark-btn {
+    .sec-dark-btn {
       width: 100%;
       background: rgba(255, 255, 255, 0.12);
-      color: #fff;
+      color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 14px;
       padding: 13px 14px;
@@ -228,13 +220,17 @@
     }
 
     /* MAIN APP */
-    #mainApp {
+    #appView {
       display: none;
       padding-bottom: 78px;
     }
 
+    body.show-main #appView {
+      display: block;
+    }
+
     .topbar {
-      background: var(--brand);
+      background: #f59e0b;
       color: #0f172a;
       padding: 12px 14px;
       position: sticky;
@@ -264,7 +260,7 @@
 
     .post-btn {
       background: #0f172a;
-      color: #fff;
+      color: #ffffff;
       border: none;
       border-radius: 10px;
       padding: 9px 12px;
@@ -281,7 +277,7 @@
 
     .user-strip {
       background: #0f172a;
-      color: #fff;
+      color: #ffffff;
       border-radius: 14px;
       padding: 11px 14px;
       margin-bottom: 12px;
@@ -298,8 +294,8 @@
 
     .search-box {
       width: 100%;
-      background: #fff;
-      border: 1px solid var(--line);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 12px;
       padding: 12px 14px;
       font-size: 14px;
@@ -316,9 +312,9 @@
     }
 
     .cat-chip {
-      background: #fff;
-      color: var(--ink);
-      border: 1px solid var(--line);
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
       border-radius: 999px;
       padding: 8px 14px;
       font-size: 12px;
@@ -329,13 +325,13 @@
 
     .cat-chip.active {
       background: #0f172a;
-      color: #fff;
+      color: #ffffff;
       border-color: #0f172a;
     }
 
     .job-card {
-      background: var(--card);
-      border: 1px solid var(--line);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 16px;
       padding: 14px;
       margin-bottom: 12px;
@@ -355,7 +351,7 @@
       border-radius: 14px;
       flex-shrink: 0;
       overflow: hidden;
-      border: 1px solid var(--line);
+      border: 1px solid #e2e8f0;
     }
 
     .job-head {
@@ -384,7 +380,7 @@
 
     .job-meta {
       font-size: 12px;
-      color: var(--muted);
+      color: #64748b;
     }
 
     .actions {
@@ -404,15 +400,14 @@
 
     .call-btn {
       background: #0f172a;
-      color: #fff;
+      color: #ffffff;
     }
 
     .wa-btn {
-      background: var(--ok);
-      color: #fff;
+      background: #16a34a;
+      color: #ffffff;
     }
 
-    /* MODAL */
     #postModal {
       display: none;
       position: fixed;
@@ -425,7 +420,7 @@
     }
 
     .modal-box {
-      background: #fff;
+      background: #ffffff;
       width: 100%;
       max-width: 440px;
       border-radius: 18px;
@@ -439,7 +434,7 @@
 
     .field {
       width: 100%;
-      border: 1px solid var(--line);
+      border: 1px solid #e2e8f0;
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 14px;
@@ -463,14 +458,13 @@
       cursor: pointer;
     }
 
-    /* BOTTOM NAV */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: #fff;
-      border-top: 1px solid var(--line);
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       z-index: 25;
@@ -482,7 +476,7 @@
       padding: 11px 6px;
       font-size: 12px;
       font-weight: 700;
-      color: var(--muted);
+      color: #64748b;
       cursor: pointer;
     }
 
@@ -493,8 +487,7 @@
 </head>
 <body>
 
-  <!-- INTRO + EASY REGISTRATION SCREEN -->
-  <section id="introScreen">
+  <section id="introView">
     <div class="intro-top">
       <div class="brand-row">
         <svg width="42" height="42" viewBox="0 0 128 128" style="border-radius:12px;flex-shrink:0;">
@@ -509,7 +502,7 @@
         </div>
       </div>
 
-      <button type="button" class="skip-btn" onclick="enterApp()">Skip / App Kholein -&gt;</button>
+      <a href="#app" class="skip-link" onclick="openMainApp()">Skip / App Kholein -&gt;</a>
     </div>
 
     <div class="intro-card">
@@ -578,24 +571,23 @@
           <input id="quickPhone" class="dark-inp" type="tel" maxlength="10" placeholder="Mobile (10 digit)" />
         </div>
 
-        <div id="otpRow" class="otp-bar">
-          <span class="otp-badge">OTP: 1234</span>
-          <input id="quickOtp" class="dark-inp" type="tel" maxlength="4" placeholder="1234 likhein" style="flex:1;" />
-          <button type="button" class="skip-btn" style="background:#16a34a;border-color:#16a34a;" onclick="confirmAndEnter()">Kholein</button>
+        <div id="otpBox">
+          <span class="otp-tag">OTP: 1234</span>
+          <input id="quickOtp" class="dark-inp" type="tel" maxlength="4" placeholder="1234" style="flex:1;" />
+          <a href="#app" class="skip-link" style="background:#16a34a;border-color:#16a34a;" onclick="openMainApp()">Kholein</a>
         </div>
       </div>
 
       <div class="btn-row">
-        <button type="button" class="secondary-dark-btn" onclick="startOtp()">OTP Bhejein</button>
-        <button type="button" class="primary-btn" onclick="enterApp()">Aage Badhein</button>
+        <button type="button" class="sec-dark-btn" onclick="showOtpBox()">OTP Bhejein</button>
+        <a href="#app" class="primary-link" onclick="openMainApp()">Aage Badhein</a>
       </div>
     </div>
 
     <div class="intro-foot">KAAMZO • Local Direct Connect</div>
   </section>
 
-  <!-- MAIN APP -->
-  <main id="mainApp">
+  <main id="appView">
     <header class="topbar">
       <div class="topbar-left">
         <svg width="36" height="36" viewBox="0 0 128 128" style="border-radius:10px;flex-shrink:0;">
@@ -636,7 +628,7 @@
       <div class="job-card">
         <div class="job-title">Meri Listings &amp; Activity</div>
         <p class="job-meta" id="savedSummary" style="margin-bottom:12px;">Aapne abhi tak koi naya kaam post nahi kiya hai.</p>
-        <button type="button" class="primary-btn" onclick="openPostModal()">Naya Kaam Post Karein</button>
+        <button type="button" class="primary-link" onclick="openPostModal()">Naya Kaam Post Karein</button>
       </div>
     </div>
 
@@ -655,7 +647,6 @@
     </nav>
   </main>
 
-  <!-- POST JOB MODAL -->
   <div id="postModal">
     <div class="modal-box">
       <h3>Naya Kaam / Requirement Post Karein</h3>
@@ -673,7 +664,7 @@
       <input id="jobPhoneInput" class="field" type="tel" maxlength="10" placeholder="Phone Number (10 digits)" />
       <div class="modal-actions">
         <button type="button" class="sec-btn" onclick="closePostModal()">Cancel</button>
-        <button type="button" class="primary-btn" style="flex:1;padding:12px;font-size:14px;" onclick="saveJob()">Publish Karein</button>
+        <button type="button" class="primary-link" style="flex:1;padding:12px;font-size:14px;" onclick="saveJob()">Publish Karein</button>
       </div>
     </div>
   </div>
@@ -684,4 +675,5 @@
       Mechanic: '<svg width="54" height="54" viewBox="0 0 64 64"><rect width="64" height="64" fill="#e0f2fe"/><path d="M40 16a11 11 0 0 0-10 15L17 44a4.5 4.5 0 0 0 6.4 6.4L36 37a11 11 0 0 0 15-10l-6 4-5-5 5-6-5-4z" fill="#0369a1"/></svg>',
       Carpenter: '<svg width="54" height="54" viewBox="0 0 64 64"><rect width="64" height="64" fill="#ffedd5"/><rect x="14" y="36" width="36" height="10" rx="2" fill="#9a3412"/><rect x="20" y="18" width="24" height="16" rx="2" fill="#ea580c"/></svg>',
       Delivery: '<svg width="54" height="54" viewBox="0 0 64 64"><rect width="64" height="64" fill="#dcfce7"/><rect x="14" y="22" width="24" height="18" rx="3" fill="#15803d"/><path d="M38 27h8l5 6v7h-13V27z" fill="#16a34a"/><circle cx="22" cy="43" r="5" fill="#0f172a"/><circle cx="44" cy="43" r="5" fill="#0f172a"/></svg>',
-      Electrician: '<svg width="54" height="54" viewBox="0 0 64 64"><rect width="64" height="64" fill=
+      Electrician: '<svg width="54" height="54" viewBox="0 0 64 64"><rect width="64" height="64" fill="#fef9c3"/><polygon points="35,12 19,35 31,35 28,52 45,28 33,28" fill="#ca8a04"/></svg>',
+      Helper: '<svg width="54" height="54" viewBox="0 0 64 64"><rect width="64" height="64" fill="#ede9fe"/><circle cx="32" cy="22" r="9" fill="#5b21b6"/><path d="M16 48c0-8 7-14 16-14s16 6 16 14
