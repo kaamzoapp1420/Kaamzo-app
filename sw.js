@@ -1,5 +1,5 @@
-const CACHE_NAME = "kaamzo-v2";
-const ASSETS = ["./", "./index.html", "./manifest.json"];
+const CACHE_NAME = "kaamzo-v3";
+const ASSETS = ["./", "./index.html", "./feed.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -22,6 +22,12 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
+    fetch(event.request)
+      .then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        return res;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
