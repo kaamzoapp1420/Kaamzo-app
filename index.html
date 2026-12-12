@@ -5,19 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KAAMZO — Local Kaam & Karigar</title>
   <meta name="theme-color" content="#f59e0b" />
-
   <style>
-    :root {
-      --bg: #f4f6fa;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --brand: #f59e0b;
-      --brand-dark: #d97706;
-      --ok: #16a34a;
-      --line: #e2e8f0;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -26,16 +14,16 @@
     }
 
     body {
-      background: var(--bg);
-      color: var(--ink);
+      background: #f4f6fa;
+      color: #0f172a;
       min-height: 100vh;
     }
 
-    /* INTRO SCREEN */
-    #introScreen {
+    /* INTRO */
+    #intro {
       min-height: 100vh;
       background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
-      color: #fff;
+      color: #ffffff;
       padding: 16px;
       display: flex;
       flex-direction: column;
@@ -43,39 +31,33 @@
       gap: 14px;
     }
 
-    body.app-open #introScreen {
-      display: none !important;
-    }
-
-    .intro-top {
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .brand-row {
+    .brand-box {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .brand-title {
+    .brand-name {
       font-size: 20px;
       font-weight: 800;
-      color: var(--brand);
+      color: #f59e0b;
     }
 
-    .brand-sub {
+    .brand-tag {
       font-size: 11px;
       color: #cbd5e1;
     }
 
-    .skip-btn {
-      display: inline-block;
-      text-decoration: none;
+    .btn-skip {
       background: rgba(255, 255, 255, 0.14);
-      color: #fff;
+      color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 9px 14px;
       border-radius: 999px;
@@ -84,42 +66,14 @@
       cursor: pointer;
     }
 
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .showcase-tile {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 10px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .showcase-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: #f8fafc;
-    }
-
-    .showcase-sub {
-      font-size: 11px;
-      color: #94a3b8;
-    }
-
-    .intro-card {
+    .hero-card {
       background: #1e293b;
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 20px;
       padding: 18px;
     }
 
-    .pill {
+    .badge {
       display: inline-block;
       background: rgba(245, 158, 11, 0.2);
       color: #fbbf24;
@@ -131,26 +85,51 @@
       margin-bottom: 12px;
     }
 
-    .intro-heading {
+    .hero-title {
       font-size: 21px;
       font-weight: 800;
       line-height: 1.3;
       margin-bottom: 8px;
     }
 
-    .intro-text {
+    .hero-desc {
       font-size: 13px;
       line-height: 1.5;
       color: #cbd5e1;
       margin-bottom: 14px;
     }
 
-    .primary-btn {
-      display: block;
-      text-decoration: none;
-      text-align: center;
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tile {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tile-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .tile-sub {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .btn-main {
       width: 100%;
-      background: var(--brand);
+      background: #f59e0b;
       color: #0f172a;
       border: none;
       border-radius: 14px;
@@ -160,28 +139,24 @@
       cursor: pointer;
     }
 
-    .primary-btn:active {
-      background: var(--brand-dark);
+    .btn-main:active {
+      background: #d97706;
     }
 
-    .intro-foot {
+    .foot-note {
       text-align: center;
       font-size: 12px;
       color: #94a3b8;
     }
 
     /* MAIN APP */
-    #mainApp {
+    #app {
       display: none;
-      padding-bottom: 78px;
+      padding-bottom: 80px;
     }
 
-    body.app-open #mainApp {
-      display: block !important;
-    }
-
-    .topbar {
-      background: var(--brand);
+    .app-header {
+      background: #f59e0b;
       color: #0f172a;
       padding: 12px 14px;
       position: sticky;
@@ -192,26 +167,26 @@
       justify-content: space-between;
     }
 
-    .topbar-left {
+    .app-header-left {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .topbar h1 {
+    .app-header h1 {
       font-size: 18px;
       font-weight: 900;
     }
 
-    .topbar span {
+    .app-header small {
+      display: block;
       font-size: 11px;
       font-weight: 700;
-      display: block;
     }
 
-    .post-btn {
+    .btn-post {
       background: #0f172a;
-      color: #fff;
+      color: #ffffff;
       border: none;
       border-radius: 10px;
       padding: 9px 12px;
@@ -220,15 +195,15 @@
       cursor: pointer;
     }
 
-    .container {
+    .wrap {
       max-width: 680px;
       margin: 0 auto;
       padding: 14px;
     }
 
-    .quick-banner {
+    .banner {
       background: #0f172a;
-      color: #fff;
+      color: #ffffff;
       border-radius: 16px;
       padding: 14px;
       margin-bottom: 12px;
@@ -238,34 +213,34 @@
       gap: 12px;
     }
 
-    .quick-banner strong {
+    .banner strong {
       display: block;
-      font-size: 15px;
+      font-size: 14px;
       color: #fbbf24;
       margin-bottom: 3px;
     }
 
-    .quick-banner p {
+    .banner span {
       font-size: 12px;
       color: #cbd5e1;
     }
 
-    .quick-post-mini {
-      background: var(--brand);
+    .banner-btn {
+      background: #f59e0b;
       color: #0f172a;
       border: none;
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       font-size: 12px;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
     }
 
-    .search-box {
+    .search-input {
       width: 100%;
-      background: #fff;
-      border: 1px solid var(--line);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
       border-radius: 12px;
       padding: 12px 14px;
       font-size: 14px;
@@ -273,7 +248,7 @@
       outline: none;
     }
 
-    .cats {
+    .cat-list {
       display: flex;
       gap: 8px;
       overflow-x: auto;
@@ -281,10 +256,10 @@
       margin-bottom: 12px;
     }
 
-    .cat-chip {
-      background: #fff;
-      color: var(--ink);
-      border: 1px solid var(--line);
+    .cat-btn {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
       border-radius: 999px;
       padding: 8px 14px;
       font-size: 12px;
@@ -293,38 +268,38 @@
       cursor: pointer;
     }
 
-    .cat-chip.active {
+    .cat-btn.active {
       background: #0f172a;
-      color: #fff;
+      color: #ffffff;
       border-color: #0f172a;
     }
 
-    .job-card {
-      background: var(--card);
-      border: 1px solid var(--line);
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 16px;
       padding: 14px;
       margin-bottom: 12px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
-    .job-top-row {
+    .card-top {
       display: flex;
       gap: 12px;
       align-items: flex-start;
       margin-bottom: 10px;
     }
 
-    .job-thumb {
+    .thumb {
       width: 54px;
       height: 54px;
       border-radius: 14px;
-      flex-shrink: 0;
       overflow: hidden;
-      border: 1px solid var(--line);
+      flex-shrink: 0;
+      border: 1px solid #e2e8f0;
     }
 
-    .job-head {
+    .card-info {
       flex: 1;
       display: flex;
       justify-content: space-between;
@@ -332,13 +307,18 @@
       gap: 8px;
     }
 
-    .job-title {
+    .card-title {
       font-size: 15px;
       font-weight: 800;
       margin-bottom: 4px;
     }
 
-    .pay-tag {
+    .card-meta {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .pay-badge {
       background: #fef3c7;
       color: #92400e;
       font-size: 11px;
@@ -348,18 +328,13 @@
       white-space: nowrap;
     }
 
-    .job-meta {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .actions {
+    .card-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    .call-btn, .wa-btn {
+    .btn-call, .btn-wa {
       text-decoration: none;
       text-align: center;
       padding: 10px;
@@ -368,61 +343,57 @@
       font-weight: 700;
     }
 
-    .call-btn {
+    .btn-call {
       background: #0f172a;
-      color: #fff;
+      color: #ffffff;
     }
 
-    .wa-btn {
-      background: var(--ok);
-      color: #fff;
+    .btn-wa {
+      background: #16a34a;
+      color: #ffffff;
     }
 
     /* MODAL */
-    .modal {
+    #modalBox {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      z-index: 40;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 50;
       padding: 16px;
       align-items: center;
       justify-content: center;
     }
 
-    .modal.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: #fff;
+    .modal-panel {
+      background: #ffffff;
       width: 100%;
       max-width: 440px;
       border-radius: 18px;
       padding: 18px;
     }
 
-    .modal-box h3 {
-      margin-bottom: 12px;
+    .modal-panel h3 {
       font-size: 18px;
+      margin-bottom: 12px;
     }
 
-    .field {
+    .inp {
       width: 100%;
-      border: 1px solid var(--line);
+      border: 1px solid #cbd5e1;
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 14px;
       margin-bottom: 10px;
     }
 
-    .modal-actions {
+    .modal-row {
       display: flex;
       gap: 10px;
       margin-top: 6px;
     }
 
-    .sec-btn {
+    .btn-sec {
       flex: 1;
       background: #e2e8f0;
       color: #0f172a;
@@ -434,63 +405,61 @@
     }
 
     /* BOTTOM NAV */
-    .bottom-nav {
+    .bottom-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: #fff;
-      border-top: 1px solid var(--line);
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      z-index: 25;
+      z-index: 30;
     }
 
-    .nav-btn {
+    .tab-btn {
       background: none;
       border: none;
       padding: 11px 6px;
       font-size: 12px;
       font-weight: 700;
-      color: var(--muted);
+      color: #64748b;
       cursor: pointer;
     }
 
-    .nav-btn.active {
+    .tab-btn.active {
       color: #b45309;
     }
   </style>
 </head>
 <body>
 
-  <!-- INTRO SCREEN -->
-  <section id="introScreen">
-    <div class="intro-top">
-      <div class="brand-row">
-        <svg width="42" height="42" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" style="border-radius:12px;flex-shrink:0;">
+  <section id="intro">
+    <div class="top-bar">
+      <div class="brand-box">
+        <svg width="42" height="42" viewBox="0 0 128 128" style="border-radius:12px;flex-shrink:0;">
           <rect width="128" height="128" rx="28" fill="#f59e0b"/>
           <rect x="10" y="10" width="108" height="108" rx="22" fill="#0f172a"/>
           <path d="M36 34h14v25l24-25h18L66 61l27 33H75L50 64v30H36V34z" fill="#fbbf24"/>
           <circle cx="94" cy="34" r="10" fill="#22c55e"/>
         </svg>
         <div>
-          <div class="brand-title">KAAMZO</div>
-          <div class="brand-sub">Aasan Kaam & Karigar App</div>
+          <div class="brand-name">KAAMZO</div>
+          <div class="brand-tag">Direct Kaam &amp; Karigar App</div>
         </div>
       </div>
-
-      <button type="button" class="skip-btn" onclick="goToApp()">Skip / App Kholein →</button>
+      <button type="button" class="btn-skip" onclick="openMain()">Skip / Kholein -&gt;</button>
     </div>
 
-    <div class="intro-card">
-      <div class="pill">Zero Broker • Seedha Sampark</div>
-      <h2 class="intro-heading">Kaam chahiye ya karigar? Seedha baat karein</h2>
-      <p class="intro-text">
-        Koi jhanjhat ya commission nahi — category chunein, Call ya WhatsApp dabayein, ya apna kaam post karein.
+    <div class="hero-card">
+      <div class="badge">Zero Broker • Seedha Sampark</div>
+      <h2 class="hero-title">Kaam chahiye ya karigar? Seedha baat karein</h2>
+      <p class="hero-desc">
+        Tailor, Mechanic, Delivery, Electrician ya Helper — bina commission ke seedha call ya WhatsApp karein.
       </p>
 
-      <div class="showcase-grid">
-        <div class="showcase-tile">
+      <div class="tiles">
+        <div class="tile">
           <svg width="42" height="42" viewBox="0 0 64 64" style="border-radius:10px;flex-shrink:0;">
             <rect width="64" height="64" rx="12" fill="#fef3c7"/>
             <circle cx="23" cy="43" r="7" fill="none" stroke="#b45309" stroke-width="4"/>
@@ -499,23 +468,23 @@
             <line x1="37" y1="38" x2="21" y2="16" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
           </svg>
           <div>
-            <div class="showcase-label">Tailor / Master</div>
-            <div class="showcase-sub">Silai & Boutique</div>
+            <div class="tile-title">Tailor / Master</div>
+            <div class="tile-sub">Silai &amp; Boutique</div>
           </div>
         </div>
 
-        <div class="showcase-tile">
+        <div class="tile">
           <svg width="42" height="42" viewBox="0 0 64 64" style="border-radius:10px;flex-shrink:0;">
             <rect width="64" height="64" rx="12" fill="#e0f2fe"/>
             <path d="M40 16a11 11 0 0 0-10 15L17 44a4.5 4.5 0 0 0 6.4 6.4L36 37a11 11 0 0 0 15-10l-6 4-5-5 5-6-5-4z" fill="#0369a1"/>
           </svg>
           <div>
-            <div class="showcase-label">Mechanic</div>
-            <div class="showcase-sub">Bike, Car & Machine</div>
+            <div class="tile-title">Mechanic</div>
+            <div class="tile-sub">Bike, Car &amp; Machine</div>
           </div>
         </div>
 
-        <div class="showcase-tile">
+        <div class="tile">
           <svg width="42" height="42" viewBox="0 0 64 64" style="border-radius:10px;flex-shrink:0;">
             <rect width="64" height="64" rx="12" fill="#dcfce7"/>
             <rect x="14" y="22" width="24" height="18" rx="3" fill="#15803d"/>
@@ -524,120 +493,117 @@
             <circle cx="44" cy="43" r="5" fill="#0f172a"/>
           </svg>
           <div>
-            <div class="showcase-label">Delivery</div>
-            <div class="showcase-sub">Local & Parcel</div>
+            <div class="tile-title">Delivery</div>
+            <div class="tile-sub">Local &amp; Parcel</div>
           </div>
         </div>
 
-        <div class="showcase-tile">
+        <div class="tile">
           <svg width="42" height="42" viewBox="0 0 64 64" style="border-radius:10px;flex-shrink:0;">
             <rect width="64" height="64" rx="12" fill="#ffedd5"/>
             <polygon points="35,12 19,35 31,35 28,52 45,28 33,28" fill="#ea580c"/>
           </svg>
           <div>
-            <div class="showcase-label">Electrician</div>
-            <div class="showcase-sub">Wiring & Repair</div>
+            <div class="tile-title">Electrician</div>
+            <div class="tile-sub">Wiring &amp; Repair</div>
           </div>
         </div>
       </div>
 
-      <button type="button" class="primary-btn" onclick="goToApp()">Aage Badhein</button>
+      <button type="button" class="btn-main" onclick="openMain()">Aage Badhein</button>
     </div>
 
-    <div class="intro-foot">KAAMZO • Simple & Direct Connect</div>
+    <div class="foot-note">KAAMZO • Simple Local Connect</div>
   </section>
 
-  <!-- MAIN APP -->
-  <main id="mainApp">
-    <header class="topbar">
-      <div class="topbar-left">
-        <svg width="36" height="36" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" style="border-radius:10px;flex-shrink:0;">
+  <main id="app">
+    <header class="app-header">
+      <div class="app-header-left">
+        <svg width="36" height="36" viewBox="0 0 128 128" style="border-radius:10px;flex-shrink:0;">
           <rect width="128" height="128" rx="28" fill="#0f172a"/>
           <path d="M36 34h14v25l24-25h18L66 61l27 33H75L50 64v30H36V34z" fill="#fbbf24"/>
           <circle cx="94" cy="34" r="10" fill="#22c55e"/>
         </svg>
         <div>
           <h1>KAAMZO</h1>
-          <span>Zero Broker Local Kaam</span>
+          <small>Zero Broker Local Kaam</small>
         </div>
       </div>
-      <button type="button" class="post-btn" onclick="openPostModal()">+ Kaam Post</button>
+      <button type="button" class="btn-post" onclick="showModal()">+ Kaam Post</button>
     </header>
 
-    <div class="container" id="feedTab">
-      <div class="quick-banner">
+    <div class="wrap" id="viewFeed">
+      <div class="banner">
         <div>
-          <strong>Aapko kaam ya karigar chahiye?</strong>
-          <p>Seedha post daalein ya neeche se call/WhatsApp karein.</p>
+          <strong>Kaam ya Karigar chahiye?</strong>
+          <span>Post karein ya neeche se seedha sampark karein.</span>
         </div>
-        <button type="button" class="quick-post-mini" onclick="openPostModal()">+ Post Karein</button>
+        <button type="button" class="banner-btn" onclick="showModal()">+ Post</button>
       </div>
 
-      <input id="searchInput" class="search-box" type="text" placeholder="Tailor, Mechanic, Delivery ya area search karein..." oninput="renderJobs()" onkeyup="renderJobs()" />
+      <input id="qBox" class="search-input" type="text" placeholder="Tailor, Mechanic, Delivery ya area likhein..." oninput="drawList()" onkeyup="drawList()" />
 
-      <div class="cats" id="categoryBar">
-        <button type="button" class="cat-chip active" onclick="setCategory('All', this)">Sabhi</button>
-        <button type="button" class="cat-chip" onclick="setCategory('Tailor', this)">Tailor</button>
-        <button type="button" class="cat-chip" onclick="setCategory('Mechanic', this)">Mechanic</button>
-        <button type="button" class="cat-chip" onclick="setCategory('Delivery', this)">Delivery</button>
-        <button type="button" class="cat-chip" onclick="setCategory('Electrician', this)">Electrician</button>
-        <button type="button" class="cat-chip" onclick="setCategory('Helper', this)">Helper</button>
+      <div class="cat-list" id="catRow">
+        <button type="button" class="cat-btn active" onclick="pickCat('All', this)">Sabhi</button>
+        <button type="button" class="cat-btn" onclick="pickCat('Tailor', this)">Tailor</button>
+        <button type="button" class="cat-btn" onclick="pickCat('Mechanic', this)">Mechanic</button>
+        <button type="button" class="cat-btn" onclick="pickCat('Delivery', this)">Delivery</button>
+        <button type="button" class="cat-btn" onclick="pickCat('Electrician', this)">Electrician</button>
+        <button type="button" class="cat-btn" onclick="pickCat('Helper', this)">Helper</button>
       </div>
 
-      <div id="jobsList"></div>
+      <div id="cardsArea"></div>
     </div>
 
-    <div class="container" id="savedTab" style="display:none;">
-      <div class="job-card">
-        <div class="job-title">Meri Listings & Activity</div>
-        <p class="job-meta" id="savedSummary" style="margin-bottom:12px;">Aapne abhi tak koi naya kaam post nahi kiya hai.</p>
-        <button type="button" class="primary-btn" onclick="openPostModal()">Naya Kaam Post Karein</button>
+    <div class="wrap" id="viewMine" style="display:none;">
+      <div class="card">
+        <div class="card-title">Meri Listings</div>
+        <p class="card-meta" id="mineText" style="margin-bottom:12px;">Abhi tak koi naya kaam post nahi kiya gaya hai.</p>
+        <button type="button" class="btn-main" onclick="showModal()">Naya Kaam Post Karein</button>
       </div>
     </div>
 
-    <div class="container" id="profileTab" style="display:none;">
-      <div class="job-card">
-        <div class="job-title">KAAMZO App Info</div>
-        <p class="job-meta" style="margin-bottom:12px;">
-          Version: 1.3 (Clean & Live)<br />
-          Categories: Tailor, Mechanic, Delivery, Electrician, Helper<br />
-          Mode: Zero Broker Direct Connect
+    <div class="wrap" id="viewInfo" style="display:none;">
+      <div class="card">
+        <div class="card-title">KAAMZO App</div>
+        <p class="card-meta" style="margin-bottom:12px;">
+          Local Kaam &amp; Karigar Directory<br />
+          Categories: Tailor, Mechanic, Delivery, Electrician, Helper
         </p>
-        <button type="button" class="sec-btn" onclick="backToIntro()">Intro Screen Dekhein</button>
+        <button type="button" class="btn-sec" onclick="backIntro()">Intro Screen Dekhein</button>
       </div>
     </div>
 
-    <nav class="bottom-nav">
-      <button type="button" class="nav-btn active" onclick="switchTab('feedTab', this)">Kaam Feed</button>
-      <button type="button" class="nav-btn" onclick="switchTab('savedTab', this)">Mera Kaam</button>
-      <button type="button" class="nav-btn" onclick="switchTab('profileTab', this)">Account</button>
+    <nav class="bottom-bar">
+      <button type="button" class="tab-btn active" onclick="openTab('viewFeed', this)">Kaam Feed</button>
+      <button type="button" class="tab-btn" onclick="openTab('viewMine', this)">Mera Kaam</button>
+      <button type="button" class="tab-btn" onclick="openTab('viewInfo', this)">Account</button>
     </nav>
   </main>
 
-  <!-- POST JOB MODAL -->
-  <div id="postModal" class="modal">
-    <div class="modal-box">
-      <h3>Naya Kaam / Requirement Post Karein</h3>
-      <input id="jobTitleInput" class="field" type="text" placeholder="Kaam ka naam (jaise Ladies Tailor, Bike Mechanic)" />
-      <select id="jobCatInput" class="field">
+  <div id="modalBox">
+    <div class="modal-panel">
+      <h3>Naya Kaam Post Karein</h3>
+      <input id="fTitle" class="inp" type="text" placeholder="Kaam ka naam (jaise Master Tailor)" />
+      <select id="fCat" class="inp">
         <option value="Tailor">Tailor</option>
         <option value="Mechanic">Mechanic</option>
         <option value="Delivery">Delivery</option>
         <option value="Electrician">Electrician</option>
         <option value="Helper">Helper</option>
       </select>
-      <input id="jobPayInput" class="field" type="text" placeholder="Salary / Payment (jaise ₹15,000 / mahina)" />
-      <input id="jobLocInput" class="field" type="text" placeholder="Area / Shehar" />
-      <input id="jobPhoneInput" class="field" type="tel" placeholder="Phone Number (10 digits)" />
-      <div class="modal-actions">
-        <button type="button" class="sec-btn" onclick="closePostModal()">Cancel</button>
-        <button type="button" class="primary-btn" style="flex:1; padding:12px; font-size:14px;" onclick="saveJob()">Publish Karein</button>
+      <input id="fPay" class="inp" type="text" placeholder="Payment / Salary (jaise Rs 15,000 / mahina)" />
+      <input id="fLoc" class="inp" type="text" placeholder="Area / Shehar" />
+      <input id="fPhone" class="inp" type="tel" placeholder="Phone Number (10 digits)" />
+      <div class="modal-row">
+        <button type="button" class="btn-sec" onclick="hideModal()">Band Karein</button>
+        <button type="button" class="btn-main" style="flex:1;padding:12px;font-size:14px;" onclick="addItem()">Post Karein</button>
       </div>
     </div>
   </div>
 
   <script>
-    var categoryArt = {
+    var artMap = {
       Tailor: '<svg width="54" height="54" viewBox="0 0 64 64" style="display:block;"><rect width="64" height="64" fill="#fef3c7"/><circle cx="23" cy="43" r="7" fill="none" stroke="#b45309" stroke-width="4"/><circle cx="41" cy="43" r="7" fill="none" stroke="#b45309" stroke-width="4"/><line x1="27" y1="38" x2="43" y2="16" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/><line x1="37" y1="38" x2="21" y2="16" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/></svg>',
       Mechanic: '<svg width="54" height="54" viewBox="0 0 64 64" style="display:block;"><rect width="64" height="64" fill="#e0f2fe"/><path d="M40 16a11 11 0 0 0-10 15L17 44a4.5 4.5 0 0 0 6.4 6.4L36 37a11 11 0 0 0 15-10l-6 4-5-5 5-6-5-4z" fill="#0369a1"/></svg>',
       Delivery: '<svg width="54" height="54" viewBox="0 0 64 64" style="display:block;"><rect width="64" height="64" fill="#dcfce7"/><rect x="14" y="22" width="24" height="18" rx="3" fill="#15803d"/><path d="M38 27h8l5 6v7h-13V27z" fill="#16a34a"/><circle cx="22" cy="43" r="5" fill="#0f172a"/><circle cx="44" cy="43" r="5" fill="#0f172a"/></svg>',
@@ -645,30 +611,67 @@
       Helper: '<svg width="54" height="54" viewBox="0 0 64 64" style="display:block;"><rect width="64" height="64" fill="#ede9fe"/><circle cx="32" cy="22" r="9" fill="#5b21b6"/><path d="M16 48c0-8 7-14 16-14s16 6 16 14" fill="#7c3aed"/></svg>'
     };
 
-    var defaultJobs = [
-      { id: 1, title: "Master Tailor / Silai Karigar", cat: "Tailor", pay: "₹18,000 / month", loc: "Local Market", phone: "9876543210" },
-      { id: 2, title: "Two-Wheeler & Bike Mechanic", cat: "Mechanic", pay: "₹16,000 / month", loc: "Main Road Garage", phone: "9876543211" },
-      { id: 3, title: "Boutique & Kurti Stitcher", cat: "Tailor", pay: "₹550 / day", loc: "City Area", phone: "9876543212" },
-      { id: 4, title: "Auto & Car Service Mechanic", cat: "Mechanic", pay: "₹19,000 / month", loc: "Workshop Area", phone: "9876543213" },
-      { id: 5, title: "Delivery Executive (Bike)", cat: "Delivery", pay: "₹16,500 + Petrol", loc: "Local Area", phone: "9876543214" },
-      { id: 6, title: "Ghar & Dukaan Electrician", cat: "Electrician", pay: "₹600 / day", loc: "Nearby Area", phone: "9876543215" },
-      { id: 7, title: "Shop & Godown Helper", cat: "Helper", pay: "₹12,000 / month", loc: "Nearby", phone: "9876543216" }
+    var items = [
+      { title: "Master Tailor / Silai Karigar", cat: "Tailor", pay: "Rs 18,000 / month", loc: "Local Market", phone: "9876543210" },
+      { title: "Bike & Two-Wheeler Mechanic", cat: "Mechanic", pay: "Rs 16,000 / month", loc: "Main Road", phone: "9876543211" },
+      { title: "Boutique & Suit Tailor", cat: "Tailor", pay: "Rs 550 / day", loc: "City Area", phone: "9876543212" },
+      { title: "Car & Auto Mechanic", cat: "Mechanic", pay: "Rs 19,000 / month", loc: "Workshop", phone: "9876543213" },
+      { title: "Local Delivery Rider", cat: "Delivery", pay: "Rs 16,500 + Petrol", loc: "Nearby Area", phone: "9876543214" },
+      { title: "Ghar & Dukaan Electrician", cat: "Electrician", pay: "Rs 600 / day", loc: "Local Area", phone: "9876543215" },
+      { title: "Shop & Store Helper", cat: "Helper", pay: "Rs 12,000 / month", loc: "Market Area", phone: "9876543216" }
     ];
 
-    var jobs = defaultJobs.slice();
-    var selectedCat = "All";
-    var postedCount = 0;
+    var activeCat = "All";
+    var userPosted = 0;
 
-    function goToApp() {
-      document.body.classList.add("app-open");
-      renderJobs();
-      updateSavedSummary();
-      try { window.scrollTo(0, 0); } catch (e) {}
+    function openMain() {
+      document.getElementById("intro").style.display = "none";
+      document.getElementById("app").style.display = "block";
+      drawList();
     }
 
-    function backToIntro() {
-      document.body.classList.remove("app-open");
-      try { window.scrollTo(0, 0); } catch (e) {}
+    function backIntro() {
+      document.getElementById("app").style.display = "none";
+      document.getElementById("intro").style.display = "flex";
     }
 
-    function es
+    function safeText(txt) {
+      var s = document.createElement("span");
+      s.textContent = txt || "";
+      return s.innerHTML;
+    }
+
+    function digitsOnly(numStr) {
+      var out = "";
+      var raw = String(numStr || "");
+      for (var i = 0; i < raw.length; i++) {
+        var ch = raw.charAt(i);
+        if (ch >= "0" && ch <= "9") out += ch;
+      }
+      if (out.length > 10) out = out.slice(out.length - 10);
+      return out || "9876543210";
+    }
+
+    function drawList() {
+      var area = document.getElementById("cardsArea");
+      var qInput = document.getElementById("qBox");
+      if (!area) return;
+
+      var q = "";
+      if (qInput && qInput.value) {
+        q = qInput.value.toLowerCase().replace(/^\s+|\s+$/g, "");
+      }
+
+      var html = "";
+      var count = 0;
+
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        var catOk = (activeCat === "All") || (it.cat === activeCat);
+        var hay = (it.title + " " + it.cat + " " + it.loc + " " + it.pay).toLowerCase();
+        var textOk = (q === "") || (hay.indexOf(q) !== -1);
+
+        if (catOk && textOk) {
+          count++;
+          var ph = digitsOnly(it.phone);
+          var icon = artMap[it.cat] || 
